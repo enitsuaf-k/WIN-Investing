@@ -16,7 +16,7 @@ The WIN framework walks you through 4 steps of stock analysis — from a quick q
 
 | Tab | What's inside |
 |---|---|
-| **Company Overview** | History timeline · Leadership cards · Segment revenue vs margin chart · Revenue by type (donut chart) · Revenue by geography · How each segment makes money (collapsible) · Economic moat by segment · Competitors table |
+| **Company Overview** | Summary hero (logo, price, 1M to All-time chart, scorecard, verdict, next catalyst) · History timeline · Leadership cards · Segment revenue vs margin chart · Revenue by type (donut chart) · Revenue by geography · How each segment makes money (collapsible) · Economic moat by segment · Competitors table |
 | **Financials** | 8-point scorecard with PASS/FAIL per metric · 10-year Chart.js charts for each metric · Data notes for distortion years · Total score (X out of 8) |
 | **Valuation** | Current P/E, forward P/E, EV/EBITDA snapshot · Peer comparison table · Relative multiple bar charts · Bear/base/bull scenarios · Multi-bagger test · Verdict 🟢🟡🔴 · Risk register |
 | **Latest News** | Earnings call hero card · Segment performance · Management Q&A · Recent news items (newest first) · Analyst consensus |
@@ -31,7 +31,8 @@ The WIN framework walks you through 4 steps of stock analysis — from a quick q
 | File | What it is |
 |---|---|
 | `stock-analysis-dash.skill` | The Claude skill — **install this first** |
-| `spgi_dashboard_v5.html` | The SPGI reference dashboard (open in any browser) |
+| `daily-refresh-stock-dash.skill` | Optional: daily price and multiples refresh of any dashboard (`/daily-refresh-stock-dash SPGI`), can be scheduled |
+| `spgi_dashboard_v9.html` | The SPGI reference dashboard, latest version (open in any browser) |
 | `quick-start-prompts.md` | Copy-paste prompts to get started immediately |
 | `README.md` | This guide |
 

@@ -9,4 +9,4 @@ Dashboards built by WIN members with the `stock-analysis-dash` skill. Rows are a
 | Ticker | Company | Member | Data as of | Link |
 |---|---|---|---|---|
 | SPGI | S&P Global | Faustine | 28 Dec 2026 | [SPGI dashboard, Dec 2026](https://claude.ai/artifact/N1zmzeKhMdp8k4mfgchKFb) |
-| NVDA | NVIDIA | Chloe | date to be confirmed | [NVDA dashboard](https://subtle-ritual-69v2.here.now/) |
+| NVDA | NVIDIA | Chloe | 28 Dec 2026 | [NVDA dashboard](https://subtle-ritual-69v2.here.now/) |

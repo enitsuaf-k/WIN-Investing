@@ -13,12 +13,12 @@
 2. Type `/stock-analysis-dash` followed by the ticker, then send. Examples: `/stock-analysis-dash NVDA`, `/stock-analysis-dash DBS.SI`, `/stock-analysis-dash 0700.HK`.
 3. Claude runs all 4 steps by itself, with nothing to approve in between. This takes a few minutes, so leave the chat open.
 4. When it finishes, Claude gives you the dashboard link and a short summary (scores and verdict). Open the link.
-5. Claude will ask for the **company logo**. Save the logo image from the company's official website and attach it in the chat; Claude adds it to the same dashboard.
+5. Claude tries to find and add the company's **official logo** by itself. If it can't (you'll see a plain ticker tile and a message saying so), save the logo from the company's official website (press or media page, or the Investor Relations page) and attach it in the chat; Claude adds it to the same dashboard. You can also attach the logo in your first message to skip this.
 6. Want to check each step before it moves on? Type `step by step` after the ticker (for example `/stock-analysis-dash DBS.SI step by step`). Claude then stops after each step and waits for you to reply **continue**.
 
 ## Part 3: Check before you share
 - Look through all four tabs: Company Overview, Financials, Valuation, Latest News.
-- On Company Overview, check the **Technical analysis** block (try 1Y, 5Y, 10Y, All). On Valuation, check the **EMA 50 / 100 / 200** chart (try 6M to All). Prices and dates should match the stock you built, and the footnotes should not mention another company.
+- On the Valuation tab, check the **Technical analysis** block under Part B (try 1Y, 5Y, 10Y, All) and the **EMA 50 / 100 / 200** chart after it (try 6M to All). Prices and dates should match the stock you built, and the footnotes should not mention another company.
 - Confirm the date shown at the top is today's or very recent, and that no other company's name or logo is left.
 - Spot-check two or three numbers (price, market cap, a margin) against the company's own filings or website. The data is gathered from web pages and can be stale or wrong.
 
@@ -33,7 +33,9 @@
 When the repo says a new version is out (for example the technical analysis update), download `stock-analysis-dash.skill` again and add it the same way as in Part 1. Dashboards you already built don't change.
 
 ## Part 5 (optional): Keep it fresh
-Download `daily-refresh-stock-dash.skill`, add it like Part 1 (it also keeps the technical analysis charts up to date, because they use the same price data), then in a new chat type `/daily-refresh-stock-dash` plus your ticker and paste your dashboard link.
+There are two refresh skills. Add either or both like Part 1:
+- **`refresh-stock-dash.skill`** does a full refresh: latest results, prices, peers and news, on the same link. In a new chat type `/refresh-stock-dash` plus your ticker and paste your dashboard link. Use it after earnings or every few weeks.
+- **`daily-refresh-stock-dash.skill`** is the light version, prices and multiples only. Download it, add it like Part 1 (it also keeps the technical analysis charts up to date, because they use the same price data), then in a new chat type `/daily-refresh-stock-dash` plus your ticker and paste your dashboard link.
 
 ## If something goes wrong
 - Dashboard empty or link won't open: reply in the same chat, "the dashboard didn't load, please check it".

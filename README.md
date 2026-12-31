@@ -16,9 +16,9 @@ The WIN framework walks you through 4 steps of stock analysis — from a quick q
 
 | Tab | What's inside |
 |---|---|
-| **Company Overview** | Summary hero (logo, price, 1M to All-time chart, scorecard, verdict, next catalyst) · **Technical analysis** (1Y / 5Y / 10Y / All: moving averages, Bollinger Bands, RSI, MACD, support and resistance, plain-words trend read-out) · History timeline · Leadership cards · Segment revenue vs margin chart · Revenue by type (donut chart) · Revenue by geography · How each segment makes money (collapsible) · Economic moat by segment · Competitors table |
+| **Company Overview** | Summary hero (logo, price, 1M to All-time chart, scorecard, verdict, next catalyst) · History timeline · Leadership cards · Segment revenue vs margin chart · Revenue by type (donut chart) · Revenue by geography · How each segment makes money (collapsible) · Economic moat by segment · Competitors table |
 | **Financials** | 8-point scorecard with PASS/FAIL per metric · 10-year Chart.js charts for each metric · Data notes for distortion years · Total score (X out of 8) |
-| **Valuation** | Current P/E, forward P/E, EV/EBITDA snapshot · Peer comparison table · Relative multiple bar charts · **EMA 50 / 100 / 200 trend chart** (6M to All, with golden and death cross arrows) · Bear/base/bull scenarios · Multi-bagger test · Verdict 🟢🟡🔴 · Risk register |
+| **Valuation** | Current P/E, forward P/E, EV/EBITDA snapshot · Peer comparison table · Relative multiple bar charts · **Technical analysis** (1Y / 5Y / 10Y / All: moving averages, Bollinger Bands, RSI, MACD, support and resistance, plain-words trend read-out) · **EMA 50 / 100 / 200 trend chart** (6M to All, with golden and death cross arrows) · Bear/base/bull scenarios · Multi-bagger test · Verdict 🟢🟡🔴 · Risk register |
 | **Latest News** | Earnings call hero card · Segment performance · Management Q&A · Recent news items (newest first) · Analyst consensus |
 
 **Live example — SPGI (S&P Global):**
@@ -31,6 +31,7 @@ The WIN framework walks you through 4 steps of stock analysis — from a quick q
 | File | What it is |
 |---|---|
 | `stock-analysis-dash.skill` | The Claude skill — **install this first** |
+| `refresh-stock-dash.skill` | Full refresh of an existing dashboard (latest results, prices, peers and news), updating the same link (`/refresh-stock-dash NVDA`) |
 | `daily-refresh-stock-dash.skill` | Optional: daily price and multiples refresh of any dashboard (`/daily-refresh-stock-dash SPGI`), can be scheduled |
 | `spgi_dashboard_v10.html` | The SPGI reference dashboard, latest version, with the technical analysis blocks (open in any browser) |
 | `quick-start-prompts.md` | Copy-paste prompts to get started immediately |
@@ -44,8 +45,8 @@ The WIN framework walks you through 4 steps of stock analysis — from a quick q
 
 Every dashboard now includes two price-trend blocks, calculated from the stock's own price history, so there is nothing extra to fill in:
 
-- **Technical analysis** (Company Overview tab, under the summary): price chart with 50/200-day averages (1Y view) or 10/40-month averages (5Y, 10Y, All), Bollinger Bands, support and resistance lines, RSI and MACD charts, and a plain-words read-out of the trend.
-- **EMA 50 / 100 / 200** (Valuation tab, before Part C): the price with three exponential moving averages, four cards showing how far the price is above or below each, and green ▲ / red ▼ arrows where the fastest average crosses the slowest (golden cross / death cross).
+- **Technical analysis** (Valuation tab, under Part B): price chart with 50/200-day averages (1Y view) or 10/40-month averages (5Y, 10Y, All), Bollinger Bands, support and resistance lines, RSI and MACD charts, and a plain-words read-out of the trend.
+- **EMA 50 / 100 / 200** (Valuation tab, right after it and before Part C): the price with three exponential moving averages, four cards showing how far the price is above or below each, and green ▲ / red ▼ arrows where the fastest average crosses the slowest (golden cross / death cross).
 
 Good to know:
 - Daily views (6M, 1Y) use real daily closes. Longer views (3Y, 5Y, 10Y, All) use month-end closes with month-based averages, and each chart's footnote says which it is.
@@ -96,13 +97,13 @@ You get the dashboard link plus a short summary: the Step 1 and Step 2 scores, t
 
 ### Step 4 — Keep it up to date
 
-Once your dashboard is built, refresh it anytime with:
+Once your dashboard is built, add `refresh-stock-dash.skill` (see the file list above), then refresh it anytime in a new chat with:
 
 ```
-Refresh the dashboard with the latest data
+/refresh-stock-dash NVDA (paste your dashboard link)
 ```
 
-Claude will update prices, recalculate all peer multiples, add new news items, and republish to the same link.
+Claude will update prices, recalculate all peer multiples, add new news items and the technical charts, and update the same link. It runs all the way through without stopping.
 
 ---
 
